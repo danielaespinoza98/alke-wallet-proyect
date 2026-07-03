@@ -12,10 +12,28 @@
   </head>
   <body>
     <main class="container">
-      <div class="card shadow-sm">
+      <nav class="navbar navbar-expand-md app-navbar mb-3 px-3">
+        <a class="navbar-brand wallet-brand" href="menu.html">
+          <span class="brand-mark">A</span>
+          <span>Alke Wallet</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarWallet" aria-controls="navbarWallet" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarWallet">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="menu.html">Inicio</a>
+            <a class="nav-link" href="deposit.html">Fondos</a>
+            <a class="nav-link" href="sendmoney.html">Enviar</a>
+            <a class="nav-link active" aria-current="page" href="transactions.html">Movimientos</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="card wallet-card">
         <div class="card-body p-4">
-          <p class="text-primary fw-bold mb-1">Wallet Digital</p>
-          <h2>Últimos Movimientos</h2>
+          <p class="page-kicker">Wallet Digital</p>
+          <h1 class="page-title">Últimos movimientos</h1>
           <p class="text-muted">Saldo actual: <strong id="saldoTexto">$0</strong></p>
 
           <div class="mb-3">
@@ -32,7 +50,7 @@
 
           <ul id="transactionsList" class="list-group"></ul>
 
-          <a href="menu.html" class="btn btn-primary w-100 mt-4">Volver al Menú Principal</a>
+          <a href="menu.html" class="btn btn-primary w-100 mt-4">Volver al menú principal</a>
         </div>
       </div>
     </main>

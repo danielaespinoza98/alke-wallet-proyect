@@ -12,10 +12,28 @@
   </head>
   <body>
     <main class="container">
-      <div class="card shadow-sm">
+      <nav class="navbar navbar-expand-md app-navbar mb-3 px-3">
+        <a class="navbar-brand wallet-brand" href="menu.html">
+          <span class="brand-mark">A</span>
+          <span>Alke Wallet</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarWallet" aria-controls="navbarWallet" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarWallet">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="menu.html">Inicio</a>
+            <a class="nav-link" href="deposit.html">Fondos</a>
+            <a class="nav-link active" aria-current="page" href="sendmoney.html">Enviar</a>
+            <a class="nav-link" href="transactions.html">Movimientos</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="card wallet-card">
         <div class="card-body p-4">
-          <p class="text-primary fw-bold mb-1">Wallet Digital</p>
-          <h2>Enviar Dinero</h2>
+          <p class="page-kicker">Wallet Digital</p>
+          <h1 class="page-title">Enviar dinero</h1>
           <p class="text-muted">Saldo disponible: <strong id="saldoTexto">$0</strong></p>
           <div id="message" class="alert d-none" role="alert"></div>
 
@@ -32,7 +50,7 @@
           <div id="contactsList" class="list-group mb-3"></div>
           <p class="contact-selected">Contacto elegido: <strong id="selectedContactText">Ninguno</strong></p>
 
-          <form id="sendForm" action="menu.html" method="get">
+          <form id="sendForm" action="#" method="get">
             <div class="mb-3">
               <label for="money" class="form-label">Monto a enviar</label>
               <input type="number" class="form-control" id="money" name="money" min="1" placeholder="Ej: 5000" required>
@@ -41,7 +59,7 @@
           </form>
           <div id="sendConfirmation" class="alert alert-success mt-3 d-none" role="alert"></div>
 
-          <a href="menu.html" class="btn btn-secondary w-100 mt-3">Volver al Menú Principal</a>
+          <a href="menu.html" class="btn btn-secondary w-100 mt-3">Volver al menú principal</a>
         </div>
       </div>
     </main>

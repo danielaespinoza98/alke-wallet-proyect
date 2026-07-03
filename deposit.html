@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fondos | Alke Wallet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <nav class="navbar navbar-expand-md app-navbar mb-3 px-3">
+        <a class="navbar-brand wallet-brand" href="menu.html">
+          <span class="brand-mark">A</span>
+          <span>Alke Wallet</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarWallet" aria-controls="navbarWallet" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarWallet">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="menu.html">Inicio</a>
+            <a class="nav-link active" aria-current="page" href="deposit.html">Fondos</a>
+            <a class="nav-link" href="sendmoney.html">Enviar</a>
+            <a class="nav-link" href="transactions.html">Movimientos</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="card wallet-card">
+        <div class="card-body p-4">
+          <p class="page-kicker">Wallet Digital</p>
+          <h1 class="page-title">Administrar fondos</h1>
+          <p class="text-muted mb-3">Carga, retira o registra dinero recibido en tu cuenta.</p>
+          <div id="message" class="alert d-none" role="alert"></div>
+          <div id="alert-container"></div>
+
+          <div class="saldo-box mb-4">
+            <span>Saldo disponible</span>
+            <strong id="saldoTexto">$0</strong>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-lg-4">
+              <section class="operation-box operation-income">
+                <h2 class="section-title">Depositar</h2>
+                <form id="depositForm" action="#" method="get">
+                  <div class="mb-3">
+                    <label for="amount" class="form-label">Monto</label>
+                    <input type="number" class="form-control" id="amount" name="amount" min="1" step="1" placeholder="Ej: 10000" required>
+                  </div>
+                  <button type="submit" class="btn btn-success w-100">Depositar</button>
+                </form>
+                <p id="depositLegend" class="small text-success mt-3 mb-0 d-none"></p>
+              </section>
+            </div>
+
+            <div class="col-12 col-lg-4">
+              <section class="operation-box operation-out">
+                <h2 class="section-title">Retirar</h2>
+                <form id="withdrawForm" action="#" method="get">
+                  <div class="mb-3">
+                    <label for="withdrawAmount" class="form-label">Monto</label>
+                    <input type="number" class="form-control" id="withdrawAmount" name="withdrawAmount" min="1" step="1" placeholder="Ej: 5000" required>
+                  </div>
+                  <button type="submit" class="btn btn-outline-danger w-100">Retirar</button>
+                </form>
+              </section>
+            </div>
+
+            <div class="col-12 col-lg-4">
+              <section class="operation-box operation-receive">
+                <h2 class="section-title">Recibir</h2>
+                <form id="receiveForm" action="#" method="get">
+                  <div class="mb-3">
+                    <label for="senderName" class="form-label">Nombre de quien envía</label>
+                    <input type="text" class="form-control" id="senderName" name="senderName" placeholder="Ej: Ana Pérez" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="receiveAmount" class="form-label">Monto</label>
+                    <input type="number" class="form-control" id="receiveAmount" name="receiveAmount" min="1" step="1" placeholder="Ej: 12000" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">Registrar recepción</button>
+                </form>
+              </section>
+            </div>
+          </div>
+
+          <a href="menu.html" class="btn btn-secondary w-100 mt-4">Volver al menú principal</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

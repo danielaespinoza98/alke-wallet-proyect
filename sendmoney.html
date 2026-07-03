@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enviar Dinero | Wallet Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <p class="text-primary fw-bold mb-1">Wallet Digital</p>
+          <h2>Enviar Dinero</h2>
+          <p class="text-muted">Saldo disponible: <strong id="saldoTexto">$0</strong></p>
+          <div id="message" class="alert d-none" role="alert"></div>
+
+          <button type="button" id="openContactButton" class="btn btn-primary mb-3">Agregar nuevo contacto</button>
+
+          <form id="searchForm" class="mb-3">
+            <label for="searchContact" class="form-label">Buscar contacto</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="searchContact" placeholder="Nombre o alias">
+              <button type="submit" class="btn btn-outline-primary">Buscar</button>
+            </div>
+          </form>
+
+          <div id="contactsList" class="list-group mb-3"></div>
+          <p class="contact-selected">Contacto elegido: <strong id="selectedContactText">Ninguno</strong></p>
+
+          <form id="sendForm" action="menu.html" method="get">
+            <div class="mb-3">
+              <label for="money" class="form-label">Monto a enviar</label>
+              <input type="number" class="form-control" id="money" name="money" min="1" placeholder="Ej: 5000" required>
+            </div>
+            <button type="submit" id="sendMoneyButton" class="btn btn-success w-100">Enviar dinero</button>
+          </form>
+          <div id="sendConfirmation" class="alert alert-success mt-3 d-none" role="alert"></div>
+
+          <a href="menu.html" class="btn btn-secondary w-100 mt-3">Volver al Menú Principal</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="contactModalLabel">Agregar nuevo contacto</h5>
+            <button type="button" id="closeContactButton" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+
+          <div class="modal-body">
+          <div id="contactMessage" class="alert d-none" role="alert"></div>
+          <form id="contactForm" action="#" method="get">
+            <div class="mb-3">
+              <label for="name" class="form-label">Nombre y apellido</label>
+              <input type="text" class="form-control" id="name" name="name" placeholder="Nombre y apellido" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="cbu" class="form-label">Número de CBU</label>
+              <input type="text" class="form-control" id="cbu" name="cbu" placeholder="Ej: 1234567890123456789012" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="alias" class="form-label">Alias</label>
+              <input type="text" class="form-control" id="alias" name="alias" placeholder="Ej: ana.wallet" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="bank" class="form-label">Nombre del Banco</label>
+              <input type="text" class="form-control" id="bank" name="bank" placeholder="Ej: Banco Nación" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Guardar contacto</button>
+            <button type="button" id="cancelContactButton" class="btn btn-secondary w-100 mt-2" data-bs-dismiss="modal">Cancelar</button>
+          </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

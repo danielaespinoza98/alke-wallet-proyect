@@ -1,0 +1,82 @@
+body {
+  min-height: 100vh;
+  background-color: #eef3f7;
+  font-family: Arial, sans-serif;
+}
+
+main.container {
+  max-width: 800px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.card {
+  border-radius: 10px;
+  border: 0;
+}
+
+h2 {
+  margin-bottom: 15px;
+  color: #1f2937;
+}
+
+.btn {
+  border-radius: 6px;
+}
+
+.saldo-box {
+  background-color: #f8fafc;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.saldo-box strong {
+  color: #198754;
+  font-size: 1.6rem;
+}
+
+.contact-selected {
+  background-color: #fff8e1;
+  border: 1px solid #ffe08a;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.list-group-item button,
+.list-group-item .badge {
+  flex-shrink: 0;
+}
+
+.empty-message {
+  color: #6c757d;
+  padding: 12px;
+}
+
+.contact-button.active small {
+  color: #ffffff !important;
+}
+
+.movement-detail {
+  min-width: 0;
+}
+
+.btn-primary {
+  background-color: rgb(70, 95, 142);
+  border-color: rgb(70, 95, 142);
+}
+
+@media (max-width: 576px) {
+  main.container {
+    padding-top: 20px;
+  }
+
+  .saldo-box {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
